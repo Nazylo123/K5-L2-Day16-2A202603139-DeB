@@ -113,9 +113,9 @@ Mẫu `R11` đứng hạng 5 trong [danh sách đề xuất](evidence/ranked.csv
 
 ### Demo và đóng góp
 
-- Hoa (trưởng nhóm): Điều phối bài lab, chốt tiêu chí, kiểm 32 ảnh, xuất phiếu kiểm và góp ý phân tích ca R11.
-- Duc: Tìm bộ dữ liệu Dhaka Traffic.
-- Van: Được phân công rà soát ca R11 và xem thêm các ảnh tìm sai của cách đề xuất.
-- Giang: Được phân công đối chiếu phiếu kiểm với bảng kết quả của hai cách tìm.
+- Nguyễn Văn Hòa (2A202603139, trưởng nhóm): Điều phối bài lab, chốt tiêu chí, kiểm 32 ảnh, xuất phiếu kiểm và góp ý phân tích ca R11.
+- Cù Việt Đức (2A202603042): Tìm bộ dữ liệu Dhaka Traffic.
+- Nguyễn Hán Trường Giang (2A202603112): Được phân công đối chiếu phiếu kiểm với bảng kết quả của hai cách tìm.
+- Bùi Lê Đình Văn (2A202603124): Được phân công rà soát ca R11 và xem thêm các ảnh tìm sai của cách đề xuất.
 
 Demo:
