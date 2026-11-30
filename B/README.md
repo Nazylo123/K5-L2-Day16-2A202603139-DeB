@@ -82,24 +82,40 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 
 ### Vấn đề và nghiên cứu
 
-[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+Tìm ảnh có ít nhất ba người, tính cả tài xế, trên cùng một xe máy hai bánh. Giả thuyết: xếp hạng theo số người được ghép với cùng một xe sẽ đưa nhiều ảnh đúng tình huống vào top 20 hơn so với chỉ xếp theo độ tin cậy phát hiện xe máy. [Tài liệu YOLO26 của Ultralytics](https://docs.ultralytics.com/models/yolo26/) mô tả mô hình phát hiện đối tượng dùng để lấy khung người và xe máy; việc ghép người với xe là quy tắc riêng của thử nghiệm.
 
 ### Dữ liệu và quyền sử dụng
 
-[Nêu lý do chọn dữ liệu, cách chia tập, số mẫu hoặc số cảnh và những giới hạn. Ghi quyền của dữ liệu, nhãn và mô hình nếu dùng. Nếu tự thu dữ liệu, mô tả cách xin đồng ý, bảo vệ người tham gia và giới hạn quyền xem. Ghi rõ nguồn nếu dùng dữ liệu diễn cảnh hoặc mô phỏng.]
+Kho ứng viên gồm 78 ảnh gốc từ `Raw_Dataset/test` của [Dhaka Traffic v1](https://data.mendeley.com/datasets/ycv2mbph4b/1), DOI `10.17632/ycv2mbph4b.1`, giấy phép CC BY-NC 4.0 theo trang công bố. Hai cách dùng cùng kho; không dùng nhãn COCO nguồn để xếp hạng. `data_manifest.csv` lưu nguồn và SHA-256 từng ảnh. Chưa xác định được mã nhóm cảnh từ dữ liệu hiện có. Đây là kho chuyên về tình huống giao thông, không đại diện cho tần suất ngoài đường.
 
 ### Cài đặt và chạy lại
 
-[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+Chạy cục bộ bằng Python 3.12.16, Ultralytics 8.4.215, PyTorch 2.5.1+cu124, YOLO26n trên RTX 3050 Ti. Cả hai cách dùng cùng lần dự đoán (`conf=0.25`, `imgsz=640`). Baseline xếp theo độ tin cậy cao nhất của khung xe máy. Cách đề xuất ghép người vào xe theo vị trí tương đối của các khung, mỗi người được ghép tối đa một xe, rồi xếp theo số người lớn nhất trên một xe. Nếu bằng điểm, xếp theo tên ảnh gốc.
+
+```bash
+wsl.exe -d Ubuntu -- /mnt/d/YOLO-local/.venv/bin/python -B /mnt/d/Lab_AI/K5-L2-Day16-2A202603139-DeB/B/retrieve.py --source /mnt/d/Lab_AI/Day16-B-Dhaka-Traffic-v1.zip --weights /mnt/d/YOLO-local/YOLO26/yolo26n.pt --output /mnt/d/Lab_AI/Day16-B-Dhaka-Run/rerun --device 0
+```
+
+Dùng thư mục đầu ra mới cho mỗi lần chạy. Kết quả đã lưu: [hai danh sách xếp hạng](evidence/ranked.csv), [cấu hình](evidence/protocol.json) và [thông tin lần chạy](evidence/run.json).
 
 ### Đối chứng và kết quả
 
-[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+| Cách tìm | Ảnh đúng / đã kiểm | Precision@20 |
+| --- | ---: | ---: |
+| Đối chứng: độ tin cậy phát hiện xe máy | 15/20 | 75% |
+| Đề xuất: số người được ghép với cùng một xe | 10/20 | 50% |
+
+Hai danh sách trùng 8 ảnh. Trong 32 ảnh riêng đã kiểm, 19 ảnh đúng và 13 ảnh không đúng tình huống. Trên kho này, cách đề xuất thấp hơn đối chứng 25 điểm phần trăm. Chưa xác định được số nhóm cảnh; cả 32 ảnh đã kiểm có mã cảnh `unknown`. Xem [kết quả theo từng hạng](evidence/selected.csv), [phiếu kiểm](evidence/day16_review.csv) và [bảng đối chiếu mã ảnh](evidence/review_mapping.csv).
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+Mẫu `R11` đứng hạng 5 trong [danh sách đề xuất](evidence/ranked.csv). Cách đề xuất ước lượng 4 người trên cùng một xe máy, nhưng ảnh chỉ cho thấy hai người trên chiếc xe máy bên trái; người điều khiển xích lô ở tiền cảnh không ngồi trên xe máy. Vì vậy, mẫu này được đánh dấu không đúng tình huống trong [phiếu kiểm](evidence/day16_review.csv). Một khả năng là do xích lô nằm gần xe máy trong khung hình, quy tắc ghép theo vị trí đã tính nhầm người trên xích lô. Cần đối chiếu từng khung dự đoán với ảnh gốc để xác nhận thuật toán đã ghép nhầm ai.
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+- Hoa (trưởng nhóm): Điều phối bài lab, chốt tiêu chí, kiểm 32 ảnh, xuất phiếu kiểm và góp ý phân tích ca R11.
+- Duc: Tìm bộ dữ liệu Dhaka Traffic.
+- Van: Được phân công rà soát ca R11 và xem thêm các ảnh tìm sai của cách đề xuất.
+- Giang: Được phân công đối chiếu phiếu kiểm với bảng kết quả của hai cách tìm.
+
+Demo:

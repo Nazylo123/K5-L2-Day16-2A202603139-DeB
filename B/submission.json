@@ -1,22 +1,22 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "2A202603139",
   "track": "B",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
-    "pool": "",
-    "evaluation_unit": "image_or_clip",
+    "pool": "Day16-B-Dhaka-Traffic-v1/Raw_Dataset/test (78 ảnh)",
+    "evaluation_unit": "image",
     "baseline": {
-      "name": "",
+      "name": "YOLO26n: điểm tự tin cao nhất của xe máy trong ảnh",
       "seed": null
     },
     "proposed": {
-      "name": "",
+      "name": "YOLO26n: số người được ghép theo vị trí vào cùng một xe máy, lấy xe có số người lớn nhất",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "scenario": ""
+    "split_rule": "Cùng 78 ảnh gốc cho hai cách; không huấn luyện hay chỉnh tham số trên kho; khóa hai danh sách trước khi xác minh. Không dùng chú thích COCO của nguồn để xếp hạng.",
+    "verification_rule": "Xem ảnh gốc, xác nhận có ít nhất 3 người, tính cả tài xế, trên cùng một xe máy hoặc xe tay ga hai bánh. Không đếm người trên xe bên cạnh, người đi bộ hoặc người trên xe ba bánh. Ca không nhìn rõ ghi riêng.",
+    "k": 20,
+    "scenario": "Một xe máy hai bánh chở ít nhất 3 người, tính cả tài xế."
   }
 }

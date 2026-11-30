@@ -1,0 +1,48 @@
+{
+  "source": {
+    "path": "/mnt/d/Lab_AI/Day16-B-Dhaka-Traffic-v1.zip",
+    "sha256": "3ff1191ac6162487c0b6a0fd660b37f6229a5664435e9b5e1829aabc5dab136b"
+  },
+  "weights": {
+    "path": "/mnt/d/YOLO-local/YOLO26/yolo26n.pt",
+    "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+  },
+  "script": {
+    "path": "/mnt/d/Lab_AI/K5-L2-Day16-2A202603139-DeB/B/retrieve.py",
+    "sha256": "c2b33a1fd919981d7fe241f439c9146ca632306707efb8ea0b6953544d7b6904"
+  },
+  "requested_device": "0",
+  "pool": "Day16-B-Dhaka-Traffic-v1/Raw_Dataset/test/",
+  "expected_images": 78,
+  "evaluation_unit": "image",
+  "k": 20,
+  "scenario": "One motorcycle carrying at least three people, including its driver.",
+  "verification_rule": "Visually confirm three or more people riding the same motorcycle. Do not count people on nearby vehicles or pedestrians; record uncertainty separately.",
+  "source_annotations_used": false,
+  "seed": null,
+  "baseline": "Descending maximum motorcycle confidence; 0 without a motorcycle detection.",
+  "proposed": "Descending maximum associated-person count on any single motorcycle; 0 without an association.",
+  "ranking_tiebreak": "Ascending original JPG filename for both methods.",
+  "association": "Require the person anchor (center x, 75% down the box) in the expanded motorcycle box and the person midpoint no lower than the motorcycle midpoint. Assign each person to at most one eligible motorcycle by squared distance to its center, normalized separately by motorcycle width and height; ties prefer higher motorcycle confidence then ascending xyxy coordinates.",
+  "geometry": {
+    "anchor_person_height_fraction": 0.75,
+    "bike_side_margin_width_fraction": 0.2,
+    "bike_top_margin_height_fraction": 0.4,
+    "bike_bottom_margin_height_fraction": 0.15
+  },
+  "detector": {
+    "classes": [
+      0,
+      3
+    ],
+    "conf": 0.25,
+    "imgsz": 640,
+    "max_det": 300,
+    "batch": 1,
+    "rect": true
+  },
+  "class_names": {
+    "0": "person",
+    "3": "motorcycle"
+  }
+}

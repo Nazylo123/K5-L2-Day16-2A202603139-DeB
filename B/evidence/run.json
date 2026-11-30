@@ -1,0 +1,38 @@
+{
+  "device": "cuda:0",
+  "python": "3.12.16",
+  "torch": "2.5.1+cu124",
+  "ultralytics": "8.4.215",
+  "original_hw": [
+    [
+      512,
+      512
+    ]
+  ],
+  "precision": "fp32",
+  "end_to_end": false,
+  "import_seconds": 29.10723912200001,
+  "load_seconds": 0.27667092000001503,
+  "predict_seconds": 53.24413459800002,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "torch_peak_allocated_bytes": 78496768,
+  "torch_peak_reserved_bytes": 115343360,
+  "started_utc": "2026-11-30T08:35:53.089402+00:00",
+  "finished_utc": "2026-11-30T08:37:16.793188+00:00",
+  "elapsed_seconds": 83.703809164,
+  "argv": [
+    "/mnt/d/Lab_AI/K5-L2-Day16-2A202603139-DeB/B/retrieve.py",
+    "--source",
+    "/mnt/d/Lab_AI/Day16-B-Dhaka-Traffic-v1.zip",
+    "--weights",
+    "/mnt/d/YOLO-local/YOLO26/yolo26n.pt",
+    "--output",
+    "/mnt/d/Lab_AI/Day16-B-Dhaka-Run/retry",
+    "--device",
+    "0"
+  ],
+  "images_processed": 78,
+  "ranked_rows": 40,
+  "ranked_sha256": "ec084a71687bf5c1897af2aa21bbe7ddcac56f9567b6524dfd65d56d04f26e1e",
+  "protocol_sha256": "98beba66e5b1650de3ee5c4d7b86e80629beac5d2f7e3d8570dbd4ad505cfb14"
+}
